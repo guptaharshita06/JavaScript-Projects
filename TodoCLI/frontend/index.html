@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskSpace Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+
+    <nav class="navbar">
+      <div class="brand">
+        <span class="logo">☯︎</span>
+        TaskSpace
+      </div>
+      <span class="workspace">● Personal Workspace</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <span class="badge">PRODUCTIVITY DASHBOARD</span>
+        <h1>Focus on your day.</h1>
+        <p>Organize your tasks and keep your momentum going.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+
+      <aside class="composer">
+        <span class="eyebrow">CREATE</span>
+        <h2>New Task</h2>
+        <p>What's on your mind today?</p>
+
+        <form id="task-form">
+          <label for="task-input">Task name</label>
+
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Enter your task..."
+            maxlength="200"
+            required
+          >
+
+          <button class="add-btn" type="submit">
+            ＋ Add Task
+          </button>
+        </form>
+
+        <div class="tip">
+          <span>☯︎</span>
+          <p>Small steps every day lead to big results.</p>
+        </div>
+      </aside>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">WORKSPACE</span>
+            <h2>Your Tasks</h2>
+          </div>
+
+          <p id="task-count"></p>
+        </div>
+
+        <div class="filters">
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="pending">Pending</button>
+          <button type="button" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="task-list"></ul>
+      </section>
+
+    </div>
+
+    <footer>☯︎ TaskSpace · Personal Productivity</footer>
+  </main>
+</body>
+</html>
