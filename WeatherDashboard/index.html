@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyVista Weather Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="dashboard">
+
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30">
+            <circle cx="24" cy="13" r="8" fill="#ffd578"/>
+            <path
+              d="M10 30a7 7 0 0 1 0-14
+                 10 10 0 0 1 18 4
+                 5 5 0 0 1 0 10Z"
+              fill="#e0f4ff"
+            />
+          </svg>
+        </span>
+        SkyVista
+      </div>
+
+      <span class="nav-tag">● Weather Pro</span>
+    </nav>
+
+    <header class="page-heading">
+      <div class="eyebrow">WEATHER STUDIO</div>
+      <h1>Explore the skies.</h1>
+      <p>Live conditions and forecasts, beautifully organized.</p>
+    </header>
+
+    <section class="search-panel">
+      <form id="search-form">
+        <input
+          id="city-input"
+          type="text"
+          placeholder="Search city, e.g. Mumbai"
+          aria-label="Search city"
+          minlength="2"
+          required
+        >
+        <button id="search-btn" type="submit">Search City</button>
+      </form>
+
+      <button id="location-btn" type="button">
+        📍 My Location
+      </button>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <section id="weather" hidden>
+
+      <div class="overview-grid">
+
+        <article class="current-card">
+          <div class="eyebrow">CURRENT CONDITIONS</div>
+          <h2 id="city-name"></h2>
+
+          <div class="current-content">
+            <div>
+              <div id="temperature"></div>
+              <p id="condition"></p>
+            </div>
+            <div id="weather-icon" aria-hidden="true"></div>
+          </div>
+
+          <p id="local-time" class="subtle"></p>
+        </article>
+
+        <section class="metrics">
+          <article class="metric-card">
+            <span>🌡️ Feels Like</span>
+            <strong id="feels-like"></strong>
+          </article>
+
+          <article class="metric-card">
+            <span>💧 Humidity</span>
+            <strong id="humidity"></strong>
+          </article>
+
+          <article class="metric-card">
+            <span>💨 Wind Speed</span>
+            <strong id="wind"></strong>
+          </article>
+
+          <article class="metric-card">
+            <span>🌧️ Rain Chance</span>
+            <strong id="rain"></strong>
+          </article>
+        </section>
+
+      </div>
+
+      <section class="panel calendar-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">FORECAST PLANNER</div>
+            <h2>Choose a date</h2>
+          </div>
+          <button id="today-btn" class="secondary-btn" type="button">
+            Today
+          </button>
+        </div>
+
+        <label for="date-input">Date / Month / Year</label>
+        <input id="date-input" type="date">
+
+        <p class="subtle">
+          Select any available forecast date.
+        </p>
+
+        <div id="day-summary" class="day-summary"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">HOUR BY HOUR</div>
+            <h2>Hourly forecast</h2>
+          </div>
+        </div>
+
+        <div class="hour-control">
+          <label for="hour-select">Select hour</label>
+          <select id="hour-select"></select>
+        </div>
+
+        <div id="hour-detail" class="hour-detail"></div>
+
+        <div id="hourly-list" class="hourly-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="eyebrow">COMING DAYS</div>
+        <h2>Daily forecast</h2>
+        <p class="subtle">Select a day to explore its hourly forecast.</p>
+        <div id="daily-list" class="daily-list"></div>
+      </section>
+
+    </section>
+
+    <footer>
+      Weather data by
+      <a href="https://open-meteo.com/"
+         target="_blank"
+         rel="noopener noreferrer">Open-Meteo</a>
+    </footer>
+
+  </main>
+</body>
+</html>
