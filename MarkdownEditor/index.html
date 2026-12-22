@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarkStudio — Writing Workspace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" width="30" height="30"
+               aria-hidden="true">
+            <path
+              d="M9 8h17l6 7v17H9z"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M25 8v8h7M14 22h13M14 27h9"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <strong>MarkStudio</strong>
+          <small>Writing Workspace</small>
+        </div>
+      </div>
+
+      <div class="sidebar-heading">
+        <span>DOCUMENTS</span>
+        <button id="new-doc" class="new-btn"
+                type="button" aria-label="New document">
+          +
+        </button>
+      </div>
+
+      <div id="document-list" class="document-list"></div>
+
+      <div class="sidebar-footer">
+        <div class="writer-icon">𓂃✍︎</div>
+        <strong>Writing Studio</strong>
+        <p>Think clearly. Write beautifully.</p>
+
+        <button id="theme-btn" type="button">
+          ☀ Light Mode
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Main workspace -->
+
+    <main class="workspace">
+
+      <header class="topbar">
+
+        <div>
+          <div class="eyebrow">MARKDOWN WORKSPACE</div>
+          <h1>Writing Studio</h1>
+          <p class="subtitle">
+            Your ideas, beautifully formatted.
+          </p>
+        </div>
+
+        <div class="top-actions">
+
+          <button id="copy-btn" class="secondary-btn"
+                  type="button">
+            Copy
+          </button>
+
+          <button id="export-btn" class="primary-btn"
+                  type="button">
+            ↓ Export .md
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- Document title -->
+
+      <section class="document-header">
+
+        <label for="doc-title">Document title</label>
+
+        <input id="doc-title" type="text"
+               maxlength="100"
+               placeholder="Untitled document">
+
+        <div class="save-status" id="save-status"
+             role="status">
+          ● Saved locally
+        </div>
+
+      </section>
+
+      <!-- Toolbar -->
+
+      <div class="toolbar" aria-label="Formatting toolbar">
+
+        <div class="tool-group">
+
+          <button type="button" data-action="bold"
+                  title="Bold">
+            <b>B</b>
+          </button>
+
+          <button type="button" data-action="italic"
+                  title="Italic">
+            <i>I</i>
+          </button>
+
+          <button type="button" data-action="heading"
+                  title="Heading">
+            H
+          </button>
+
+        </div>
+
+        <div class="tool-group">
+
+          <button type="button" data-action="list">
+            • List
+          </button>
+
+          <button type="button" data-action="numbered">
+            1. List
+          </button>
+
+          <button type="button" data-action="quote">
+            ❝ Quote
+          </button>
+
+        </div>
+
+        <div class="tool-group">
+
+          <button type="button" data-action="link">
+            Link
+          </button>
+
+          <button type="button" data-action="code">
+            &lt;/&gt; Code
+          </button>
+
+          <button type="button" data-action="block">
+            Code Block
+          </button>
+
+        </div>
+
+        <button id="focus-btn" class="focus-btn"
+                type="button">
+          Focus Preview
+        </button>
+
+      </div>
+
+      <!-- Mobile tabs -->
+
+      <div class="mobile-tabs">
+        <button id="edit-tab" class="selected"
+                type="button">
+          Editor
+        </button>
+
+        <button id="preview-tab" type="button">
+          Preview
+        </button>
+      </div>
+
+      <!-- Split editor -->
+
+      <div class="studio" id="studio">
+
+        <section class="editor-panel">
+
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="dot purple"></span>
+              Markdown Editor
+            </div>
+
+            <span class="panel-tag">.md</span>
+          </div>
+
+          <textarea id="editor"
+                    spellcheck="false"
+                    aria-label="Markdown editor"
+                    placeholder="Start writing Markdown..."></textarea>
+
+        </section>
+
+        <section class="preview-panel">
+
+          <div class="panel-header">
+
+            <div class="panel-title">
+              <span class="dot peach"></span>
+              Live Preview
+            </div>
+
+            <span class="panel-tag">LIVE</span>
+
+          </div>
+
+          <article id="preview" class="markdown-body"></article>
+
+        </section>
+
+      </div>
+
+      <!-- Status bar -->
+
+      <footer class="status-bar">
+
+        <div class="counts">
+
+          <span>
+            Words <strong id="word-count">0</strong>
+          </span>
+
+          <span>
+            Characters <strong id="char-count">0</strong>
+          </span>
+
+          <span>
+            Lines <strong id="line-count">0</strong>
+          </span>
+
+        </div>
+
+        <span>MarkStudio · Local Workspace</span>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
