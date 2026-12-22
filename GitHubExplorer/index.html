@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DevScope — GitHub Explorer</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+      <div class="brand">
+
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32"
+               aria-hidden="true">
+
+            <path
+              d="M13 10L4 20L13 30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M27 10L36 20L27 30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M23 6L17 34"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+          </svg>
+        </div>
+
+        <div>
+          <strong>DevScope</strong>
+          <small>Developer Explorer</small>
+        </div>
+
+      </div>
+
+      <div class="nav-actions">
+
+        <span class="api-badge">
+          <span class="status-dot"></span>
+          GitHub API
+        </span>
+
+        <button id="theme-btn" class="icon-btn"
+                type="button" aria-label="Change theme">
+          ☀
+        </button>
+
+      </div>
+
+    </nav>
+
+    <main class="dashboard">
+
+      <!-- Hero -->
+
+      <header class="hero">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            DEVELOPER INTELLIGENCE
+          </div>
+
+          <h1>Explore the code universe.</h1>
+
+          <p>
+            Discover GitHub developers, explore repositories,
+            and visualize programming languages.
+          </p>
+
+          <form id="search-form">
+
+            <input
+              id="username"
+              type="text"
+              placeholder="Enter GitHub username"
+              aria-label="GitHub username"
+              autocomplete="off"
+              required
+            >
+
+            <button id="search-btn" type="submit">
+              Search Developer →
+            </button>
+
+          </form>
+
+          <div class="recent-section">
+
+            <span>Recent</span>
+
+            <div id="recent-searches"></div>
+
+          </div>
+
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+
+          <div class="center-symbol">
+            &lt;/&gt;
+          </div>
+
+        </div>
+
+      </header>
+
+      <p id="message" role="status"></p>
+
+      <!-- Profile Dashboard -->
+
+      <section id="results" hidden>
+
+        <div class="overview-grid">
+
+          <!-- Profile -->
+
+          <article class="profile-card">
+
+            <div class="profile-banner"></div>
+
+            <div class="profile-content">
+
+              <img
+                id="avatar"
+                alt="GitHub profile avatar"
+                width="96"
+                height="96"
+              >
+
+              <h2 id="display-name"></h2>
+
+              <p id="handle"></p>
+
+              <p id="bio"></p>
+
+              <p id="location"></p>
+
+              <a id="profile-link"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View GitHub Profile ↗
+              </a>
+
+            </div>
+
+          </article>
+
+          <!-- Statistics -->
+
+          <section class="insights">
+
+            <div class="stats-grid">
+
+              <article class="stat-card">
+
+                <span class="stat-icon cyan">▣</span>
+
+                <p>Repositories</p>
+
+                <strong id="repo-count">0</strong>
+
+              </article>
+
+              <article class="stat-card">
+
+                <span class="stat-icon violet">◎</span>
+
+                <p>Followers</p>
+
+                <strong id="followers">0</strong>
+
+              </article>
+
+              <article class="stat-card">
+
+                <span class="stat-icon lime">↗</span>
+
+                <p>Following</p>
+
+                <strong id="following">0</strong>
+
+              </article>
+
+            </div>
+
+            <!-- Language chart -->
+
+            <article class="panel language-panel">
+
+              <div class="eyebrow">
+                CODE INSIGHTS
+              </div>
+
+              <h2>Language Breakdown</h2>
+
+              <p class="muted">
+                Primary languages in loaded repositories.
+              </p>
+
+              <div id="language-chart"></div>
+
+            </article>
+
+          </section>
+
+        </div>
+
+        <!-- Repositories -->
+
+        <section class="repo-section">
+
+          <div class="repo-header">
+
+            <div>
+
+              <div class="eyebrow">
+                OPEN SOURCE
+              </div>
+
+              <h2>Repositories</h2>
+
+              <p class="muted" id="repo-count-label"></p>
+
+            </div>
+
+            <div class="filters">
+
+              <select id="language-filter"
+                      aria-label="Filter by language">
+
+                <option value="all">
+                  All Languages
+                </option>
+
+              </select>
+
+              <select id="sort-filter"
+                      aria-label="Sort repositories">
+
+                <option value="updated">
+                  Recently Updated
+                </option>
+
+                <option value="stars">
+                  Most Stars
+                </option>
+
+                <option value="name">
+                  Name A–Z
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <div id="repo-grid" class="repo-grid"></div>
+
+          <button id="load-more"
+                  class="load-more"
+                  type="button" hidden>
+            Load More Repositories
+          </button>
+
+        </section>
+
+      </section>
+
+      <footer>
+        DevScope · Built with JavaScript · Powered by GitHub API
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
