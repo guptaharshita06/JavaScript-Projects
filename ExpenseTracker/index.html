@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyFlow — Finance Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 40 40"
+               aria-hidden="true">
+            <path d="M6 27L16 10L23 22L29 13L36 27"
+                  fill="none"
+                  stroke="#ffe2c2"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <strong>MoneyFlow</strong>
+          <small>Finance Studio</small>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="side-nav">
+        <a href="#overview" class="nav-link active">
+          <span>◫</span> Overview
+        </a>
+
+        <a href="#transactions" class="nav-link">
+          <span>⇄</span> Transactions
+        </a>
+
+        <a href="#analytics" class="nav-link">
+          <span>◉</span> Analytics
+        </a>
+
+        <a href="#budget" class="nav-link">
+          <span>◎</span> Budget
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-art">🪙</div>
+        <strong>Finance Studio</strong>
+        <p>Build better spending habits, one day at a time.</p>
+      </div>
+
+    </aside>
+
+    <!-- Main dashboard -->
+
+    <main class="main-content" id="overview">
+
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PERSONAL FINANCE</div>
+          <h1>Financial Overview</h1>
+          <p class="subtitle">
+            Your money, beautifully organized.
+          </p>
+        </div>
+
+        <div class="month-control">
+          <label for="month-filter">Viewing month</label>
+          <input type="month" id="month-filter">
+        </div>
+      </header>
+
+      <!-- Summary cards -->
+
+      <section class="summary-grid">
+
+        <article class="summary-card income-card">
+          <div class="card-top">
+            <span>Income</span>
+            <div class="summary-icon">↗</div>
+          </div>
+          <strong id="total-income">₹0</strong>
+          <small>Money received</small>
+        </article>
+
+        <article class="summary-card expense-card">
+          <div class="card-top">
+            <span>Expenses</span>
+            <div class="summary-icon">↘</div>
+          </div>
+          <strong id="total-expense">₹0</strong>
+          <small>Money spent</small>
+        </article>
+
+        <article class="summary-card balance-card">
+          <div class="card-top">
+            <span>Balance</span>
+            <div class="summary-icon">◈</div>
+          </div>
+          <strong id="balance">₹0</strong>
+          <small>Income minus expenses</small>
+        </article>
+
+      </section>
+
+      <!-- Chart and transaction form -->
+
+      <div class="content-grid">
+
+        <section class="panel" id="analytics">
+
+          <div class="eyebrow">SPENDING INSIGHTS</div>
+          <h2>Expense Breakdown</h2>
+          <p class="subtitle">Where your money goes.</p>
+
+          <div class="chart-layout">
+
+            <div class="donut" id="donut-chart"
+                 role="img" aria-label="Expense breakdown">
+
+              <div class="donut-center">
+                <small>Total spent</small>
+                <strong id="chart-total">₹0</strong>
+              </div>
+
+            </div>
+
+            <div id="chart-legend" class="chart-legend"></div>
+
+          </div>
+
+        </section>
+
+        <section class="panel form-panel">
+
+          <div class="eyebrow">QUICK ENTRY</div>
+          <h2>Add Transaction</h2>
+
+          <form id="transaction-form">
+
+            <div class="form-row">
+
+              <div class="field">
+                <label for="title">Description</label>
+                <input id="title" type="text"
+                       placeholder="e.g. Coffee"
+                       maxlength="100" required>
+              </div>
+
+              <div class="field">
+                <label for="amount">Amount (₹)</label>
+                <input id="amount" type="number"
+                       min="0.01" step="0.01"
+                       placeholder="0.00" required>
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="field">
+                <label for="type">Type</label>
+
+                <select id="type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category"></select>
+              </div>
+
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" type="date" required>
+            </div>
+
+            <button class="primary-btn" id="submit-btn"
+                    type="submit">
+              ＋ Add Transaction
+            </button>
+
+            <button id="cancel-edit" class="secondary-btn"
+                    type="button" hidden>
+              Cancel Edit
+            </button>
+
+          </form>
+
+        </section>
+
+      </div>
+
+      <!-- Budget -->
+
+      <section class="panel budget-panel" id="budget">
+
+        <div class="budget-header">
+          <div>
+            <div class="eyebrow">MONTHLY PLAN</div>
+            <h2>Budget Monitor</h2>
+          </div>
+
+          <form id="budget-form">
+            <input id="budget-input" type="number"
+                   min="0.01" step="0.01"
+                   placeholder="Budget amount"
+                   aria-label="Monthly budget in rupees"
+                   required>
+
+            <button class="secondary-btn" type="submit">
+              Set Budget
+            </button>
+          </form>
+        </div>
+
+        <div class="budget-info">
+          <span id="budget-text">Set a monthly budget</span>
+          <strong id="budget-percent">0%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill"></div>
+        </div>
+
+      </section>
+
+      <!-- Transaction history -->
+
+      <section class="panel" id="transactions">
+
+        <div class="history-header">
+
+          <div>
+            <div class="eyebrow">ACTIVITY LOG</div>
+            <h2>Transaction History</h2>
+          </div>
+
+          <button id="export-btn" class="secondary-btn"
+                  type="button">
+            ↓ Export CSV
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="transaction-list"></tbody>
+          </table>
+
+        </div>
+
+      </section>
+
+      <p class="storage-note">
+        MoneyFlow · Personal Finance Studio · Stored on this device
+      </p>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
