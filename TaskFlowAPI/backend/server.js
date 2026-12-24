@@ -1,3 +1,4 @@
+//This is a JavaScript file
 const express = require("express");
 const path = require("node:path");
 
