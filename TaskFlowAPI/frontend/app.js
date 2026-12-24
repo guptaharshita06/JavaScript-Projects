@@ -1,3 +1,4 @@
+//This is a JavaScript file
 const dialog = document.querySelector("#task-dialog");
 const form = document.querySelector("#task-form");
 
